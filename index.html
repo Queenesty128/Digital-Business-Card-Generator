@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Business Card Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-color: #1f2937;
+            --light-text: #6b7280;
+            --bg-color: #f9fafb;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--light-text);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+            padding-top: 120px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-image {
+            margin-top: 50px;
+            position: relative;
+            height: 400px;
+        }
+
+        .phone-mockup {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: auto;
+            z-index: 2;
+        }
+
+        .card-animation {
+            position: absolute;
+            width: 260px;
+            height: 460px;
+            background-color: var(--card-bg);
+            border-radius: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        /* Features Section */
+        .features {
+            text-align: center;
+        }
+
+        .features h2 {
+            margin-bottom: 50px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            padding: 30px 20px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-links h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* Card Builder Page */
+        .builder-container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+            padding-top: 80px;
+        }
+
+        .form-section {
+            flex: 1;
+            padding: 40px;
+            background-color: var(--card-bg);
+            overflow-y: auto;
+        }
+
+        .preview-section {
+            flex: 1;
+            padding: 40px;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 80px);
+        }
+
+        .form-steps {
+            display: none;
+        }
+
+        .form-steps.active {
+            display: block;
+        }
+
+        .step-header {
+            margin-bottom: 30px;
+        }
+
+        .step-header h2 {
+            margin-bottom: 10px;
+        }
+
+        .step-progress {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .step-progress-item {
+            flex: 1;
+            height: 6px;
+            background-color: var(--border-color);
+            border-radius: 3px;
+        }
+
+        .step-progress-item.active {
+            background-color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .image-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .avatar-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--border-color);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--light-text);
+            text-align: center;
+        }
+
+        .social-links-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .template-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .template-option {
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .template-option:hover {
+            border-color: var(--primary-color);
+        }
+
+        .template-option.selected {
+            border-color: var(--primary-color);
+            background-color: #eff6ff;
+        }
+
+        .template-preview {
+            height: 200px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.3s;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.selected {
+            border-color: var(--text-color);
+            transform: scale(1.1);
+        }
+
+        .preview-card {
+            width: 300px;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .preview-header {
+            height: 100px;
+            background-color: var(--primary-color);
+            position: relative;
+        }
+
+        .preview-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: white;
+            border: 3px solid white;
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            overflow: hidden;
+        }
+
+        .preview-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-body {
+            padding: 50px 20px 20px;
+            text-align: center;
+        }
+
+        .preview-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .preview-title {
+            color: var(--light-text);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .preview-company {
+            font-weight: 500;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .preview-contact {
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .preview-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+        }
+
+        .preview-qr {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            padding: 10px;
+        }
+
+        .qr-code {
+            width: 100px;
+            height: 100px;
+            background-color: var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+        }
+
+        /* Template Gallery */
+        .templates-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .template-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background-color: var(--border-color);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .template-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .template-preview-img {
+            height: 200px;
+            background-color: var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-preview-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .template-info {
+            padding: 20px;
+        }
+
+        .template-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .template-info p {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* Preview & Download Page */
+        .preview-download {
+            padding-top: 100px;
+            text-align: center;
+        }
+
+        .preview-download h1 {
+            margin-bottom: 20px;
+        }
+
+        .preview-download p {
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .card-preview-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+
+        .download-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .download-option {
+            background-color: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .download-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .download-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .share-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .share-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .share-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .linkedin { background-color: #0a66c2; }
+        .whatsapp { background-color: #25d366; }
+        .email { background-color: #ea4335; }
+        .twitter { background-color: #1da1f2; }
+
+        /* Profile Page */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--border-color);
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info h2 {
+            margin-bottom: 5px;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .user-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .user-card-preview {
+            height: 180px;
+            background-color: var(--border-color);
+            position: relative;
+        }
+
+        .user-card-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--light-text);
+            transition: color 0.3s;
+        }
+
+        .action-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .default-badge {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .builder-container {
+                flex-direction: column;
+            }
+            
+            .preview-section {
+                position: static;
+                height: auto;
+            }
+            
+            .preview-card {
+                margin-top: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .phone-mockup {
+                width: 250px;
+            }
+            
+            .card-animation {
+                width: 220px;
+                height: 400px;
+            }
+            
+            .social-links-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero {
+                padding-top: 100px;
+            }
+            
+            .hero-image {
+                height: 350px;
+            }
+            
+            .form-actions {
+                flex-direction: column-reverse;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">vCardGen</a>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#templates">Templates</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="auth-buttons">
+                    <a href="#" class="btn-outline">Login</a>
+                    <a href="#" class="btn">Sign Up</a>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Create Your Digital Business Card in Seconds</h1>
+                <p>Stand out professionally with a smart, shareable vCard</p>
+                <a href="#builder" class="btn">Create My Card</a>
+            </div>
+            <div class="hero-image">
+                <div class="card-animation">
+                    <!-- This would be replaced with actual card animation -->
+                </div>
+                <img src="https://via.placeholder.com/300x600.png?text=Mobile+Mockup" alt="Mobile Mockup" class="phone-mockup">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Why Choose Our Digital Business Cards</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile-Friendly</h3>
+                    <p>Looks great on any device, from smartphones to desktops</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔗</div>
+                    <h3>QR Code Ready</h3>
+                    <p>Generate a QR code for instant sharing of your contact info</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🖼️</div>
+                    <h3>Custom Templates</h3>
+                    <p>Choose from multiple professional designs</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💼</div>
+                    <h3>Professional Design</h3>
+                    <p>Impress clients with clean, modern business cards</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📥</div>
+                    <h3>Easy Download</h3>
+                    <p>Download as vCard, PDF or share via web link</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Card Builder Section -->
+    <section class="builder-container" id="builder">
+        <div class="form-section">
+            <div class="step-progress">
+                <div class="step-progress-item active"></div>
+                <div class="step-progress-item"></div>
+                <div class="step-progress-item"></div>
+                <div class="step-progress-item"></div>
+            </div>
+            
+            <div class="form-steps active" id="step1">
+                <div class="step-header">
+                    <h2>Basic Information</h2>
+                    <p>Let's start with the basics about you and your business</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" class="form-control" placeholder="John Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label for="jobTitle">Job Title</label>
+                    <input type="text" id="jobTitle" class="form-control" placeholder="Marketing Director">
+                </div>
+                
+                <div class="form-group">
+                    <label for="companyName">Company Name</label>
+                    <input type="text" id="companyName" class="form-control" placeholder="Acme Inc.">
+                </div>
+                
+                <div class="form-group">
+                    <label>Profile Picture</label>
+                    <div class="image-upload">
+                        <div class="avatar-preview">
+                            <div class="avatar-placeholder">
+                                <i class="fas fa-user" style="font-size: 2rem;"></i>
+                                <p>No image</p>
+                            </div>
+                            <img id="avatarPreview" src="" style="display: none;">
+                        </div>
+                        <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                        <button class="btn-outline" onclick="document.getElementById('avatarUpload').click()">Upload Image</button>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn-outline" disabled>Previous</button>
+                    <button class="btn" onclick="nextStep(1, 2)">Next</button>
+                </div>
+            </div>
+            
+            <div class="form-steps" id="step2">
+                <div class="step-header">
+                    <h2>Contact Details</h2>
+                    <p>How can people get in touch with you?</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 123-4567">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="john@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="website">Website</label>
+                    <input type="url" id="website" class="form-control" placeholder="https://example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Social Media Links</label>
+                    <div class="social-links-group">
+                        <div class="form-group">
+                            <input type="url" id="linkedin" class="form-control" placeholder="LinkedIn URL">
+                        </div>
+                        <div class="form-group">
+                            <input type="url" id="twitter" class="form-control" placeholder="Twitter/X URL">
+                        </div>
+                        <div class="form-group">
+                            <input type="url" id="instagram" class="form-control" placeholder="Instagram URL">
+                        </div>
+                        <div class="form-group">
+                            <input type="url" id="facebook" class="form-control" placeholder="Facebook URL">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn-outline" onclick="prevStep(2, 1)">Previous</button>
+                    <button class="btn" onclick="nextStep(2, 3)">Next</button>
+                </div>
+            </div>
+            
+            <div class="form-steps" id="step3">
+                <div class="step-header">
+                    <h2>Address & Description</h2>
+                    <p>Where are you located and what do you do?</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Business Address</label>
+                    <textarea id="address" class="form-control" rows="3" placeholder="123 Business St, Suite 100\nNew York, NY 10001"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bio">Short Bio or Tagline</label>
+                    <textarea id="bio" class="form-control" rows="3" placeholder="A brief description about yourself or your business"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn-outline" onclick="prevStep(3, 2)">Previous</button>
+                    <button class="btn" onclick="nextStep(3, 4)">Next</button>
+                </div>
+            </div>
+            
+            <div class="form-steps" id="step4">
+                <div class="step-header">
+                    <h2>Customization</h2>
+                    <p>Make it uniquely yours with custom styling</p>
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Template Style</label>
+                    <div class="template-options">
+                        <div class="template-option selected" onclick="selectTemplate(this, 'style1')">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);"></div>
+                            <p>Minimalist</p>
+                        </div>
+                        <div class="template-option" onclick="selectTemplate(this, 'style2')">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"></div>
+                            <p>Corporate</p>
+                        </div>
+                        <div class="template-option" onclick="selectTemplate(this, 'style3')">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);"></div>
+                            <p>Creative</p>
+                        </div>
+                        <div class="template-option" onclick="selectTemplate(this, 'style4')">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);"></div>
+                            <p>Colorful</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Color Scheme</label>
+                    <div class="color-options">
+                        <div class="color-option selected" style="background-color: #2563eb;" onclick="selectColor(this, '#2563eb')"></div>
+                        <div class="color-option" style="background-color: #10b981;" onclick="selectColor(this, '#10b981')"></div>
+                        <div class="color-option" style="background-color: #7c3aed;" onclick="selectColor(this, '#7c3aed')"></div>
+                        <div class="color-option" style="background-color: #f59e0b;" onclick="selectColor(this, '#f59e0b')"></div>
+                        <div class="color-option" style="background-color: #ef4444;" onclick="selectColor(this, '#ef4444')"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="qrCode">Include QR Code</label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="qrCode" checked>
+                        <span>Yes, generate a QR code for my contact information</span>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn-outline" onclick="prevStep(4, 3)">Previous</button>
+                    <button class="btn" onclick="previewCard()">Preview & Download</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="preview-section">
+            <div class="preview-card">
+                <div class="preview-header" id="cardHeader">
+                    <!-- Color will be set by JS -->
+                </div>
+                <div class="preview-avatar">
+                    <img id="cardAvatar" src="" style="display: none;">
+                    <div id="cardAvatarPlaceholder" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background-color: #e5e7eb;">
+                        <i class="fas fa-user" style="font-size: 2rem; color: #6b7280;"></i>
+                    </div>
+                </div>
+                <div class="preview-body">
+                    <div class="preview-name" id="cardName">John Doe</div>
+                    <div class="preview-title" id="cardTitle">Marketing Director</div>
+                    <div class="preview-company" id="cardCompany">Acme Inc.</div>
+                    
+                    <div class="preview-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span id="cardPhone">+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span id="cardEmail">john@example.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-globe"></i>
+                            <span id="cardWebsite">example.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="cardAddress">123 Business St, New York</span>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-social">
+                        <div class="social-icon">
+                            <i class="fab fa-linkedin-in"></i>
+                        </div>
+                        <div class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <div class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-qr" id="qrCodeContainer">
+                        <div class="qr-code">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Template Gallery Section -->
+    <section class="templates" id="templates">
+        <div class="container">
+            <div class="templates-header">
+                <h2>Browse Our Templates</h2>
+                <p>Choose a design that matches your professional style</p>
+            </div>
+            
+            <div class="template-filters">
+                <button class="filter-btn active" onclick="filterTemplates('all')">All</button>
+                <button class="filter-btn" onclick="filterTemplates('minimalist')">Minimalist</button>
+                <button class="filter-btn" onclick="filterTemplates('corporate')">Corporate</button>
+                <button class="filter-btn" onclick="filterTemplates('creative')">Creative</button>
+                <button class="filter-btn" onclick="filterTemplates('colorful')">Colorful</button>
+            </div>
+            
+            <div class="template-grid">
+                <div class="template-card" data-category="minimalist">
+                    <div class="template-preview-img">
+                        <img src="https://via.placeholder.com/600x400.png?text=Minimalist+Template" alt="Minimalist Template">
+                    </div>
+                    <div class="template-info">
+                        <h3>Minimalist</h3>
+                        <p>Clean and simple design for a professional look</p>
+                    </div>
+                </div>
+                
+                <div class="template-card" data-category="corporate">
+                    <div class="template-preview-img">
+                        <img src="https://via.placeholder.com/600x400.png?text=Corporate+Template" alt="Corporate Template">
+                    </div>
+                    <div class="template-info">
+                        <h3>Corporate</h3>
+                        <p>Traditional design suitable for all industries</p>
+                    </div>
+                </div>
+                
+                <div class="template-card" data-category="creative">
+                    <div class="template-preview-img">
+                        <img src="https://via.placeholder.com/600x400.png?text=Creative+Template" alt="Creative Template">
+                    </div>
+                    <div class="template-info">
+                        <h3>Creative</h3>
+                        <p>Modern design with creative elements</p>
+                    </div>
+                </div>
+                
+                <div class="template-card" data-category="colorful">
+                    <div class="template-preview-img">
+                        <img src="https://via.placeholder.com/600x400.png?text=Colorful+Template" alt="Colorful Template">
+                    </div>
+                    <div class="template-info">
+                        <h3>Colorful</h3>
+                        <p>Vibrant colors to make your card stand out</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview & Download Section -->
+    <section class="preview-download" id="preview" style="display: none;">
+        <div class="container">
+            <h1>Your Digital Business Card is Ready!</h1>
+            <p>Download your card in multiple formats or share it directly with your contacts</p>
+            
+            <div class="card-preview-container">
+                <div class="preview-card" id="finalCardPreview">
+                    <!-- Card content will be copied from builder preview -->
+                </div>
+            </div>
+            
+            <div class="download-options">
+                <div class="download-option">
+                    <div class="download-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Download as vCard</h3>
+                    <p>.vcf file for easy contact saving</p>
+                    <button class="btn">Download vCard</button>
+                </div>
+                <div class="download-option">
+                    <div class="download-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>Download as PDF</h3>
+                    <p>High-quality printable version</p>
+                    <button class="btn">Download PDF</button>
+                </div>
+                <div class="download-option">
+                    <div class="download-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3>Copy Web Link</h3>
+                    <p>Share your digital card online</p>
+                    <button class="btn">Copy Link</button>
+                </div>
+            </div>
+            
+            <button class="btn-outline" onclick="backToEdit()">
+                <i class="fas fa-edit"></i> Edit Card
+            </button>
+            
+            <div class="share-options">
+                <div class="share-btn linkedin">
+                    <i class="fab fa-linkedin-in"></i>
+                </div>
+                <div class="share-btn whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="share-btn email">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="share-btn twitter">
+                    <i class="fab fa-twitter"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Page Section -->
+    <section class="profile" id="profile" style="display: none;">
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <img src="https://via.placeholder.com/100x100.png?text=User" alt="Profile Picture">
+                </div>
+                <div class="profile-info">
+                    <h2>John Doe</h2>
+                    <p>john@example.com</p>
+                </div>
+            </div>
+            
+            <div class="profile-stats">
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Cards Created</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">128</div>
+                    <div class="stat-label">Total Views</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">42</div>
+                    <div class="stat-label">Downloads</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">27</div>
+                    <div class="stat-label">Shares</div>
+                </div>
+            </div>
+            
+            <h3>Your Business Cards</h3>
+            <div class="cards-grid">
+                <div class="user-card">
+                    <div class="user-card-preview">
+                        <img src="https://via.placeholder.com/600x400.png?text=Card+Preview" alt="Card Preview">
+                    </div>
+                    <div class="user-card-actions">
+                        <div>
+                            <button class="action-btn">
+                                <i class="fas fa-eye"></i> 24 views
+                            </button>
+                        </div>
+                        <div>
+                            <button class="action-btn">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="user-card">
+                    <div class="user-card-preview">
+                        <img src="https://via.placeholder.com/600x400.png?text=Card+Preview" alt="Card Preview">
+                    </div>
+                    <div class="user-card-actions">
+                        <div>
+                            <button class="action-btn">
+                                <i class="fas fa-eye"></i> 56 views
+                            </button>
+                        </div>
+                        <div>
+                            <button class="action-btn">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="user-card">
+                    <div class="user-card-preview">
+                        <img src="https://via.placeholder.com/600x400.png?text=Card+Preview" alt="Card Preview">
+                    </div>
+                    <div class="user-card-actions">
+                        <div>
+                            <span class="default-badge">Default</span>
+                        </div>
+                        <div>
+                            <button class="action-btn">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn">
+                <i class="fas fa-plus"></i> Create New Card
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" class="footer-logo">vCardGen</a>
+                    <p>Create professional digital business cards in seconds.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#templates">Templates</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 vCardGen. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation between steps in card builder
+        function nextStep(current, next) {
+            document.getElementById('step' + current).classList.remove('active');
+            document.getElementById('step' + next).classList.add('active');
+            
+            // Update progress bar
+            const progressItems = document.querySelectorAll('.step-progress-item');
+            progressItems.forEach((item, index) => {
+                if (index < next - 1) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Update preview card with entered data
+            updatePreview();
+        }
+        
+        function prevStep(current, prev) {
+            document.getElementById('step' + current).classList.remove('active');
+            document.getElementById('step' + prev).classList.add('active');
+            
+            // Update progress bar
+            const progressItems = document.querySelectorAll('.step-progress-item');
+            progressItems.forEach((item, index) => {
+                if (index < prev - 1) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+        
+        // Template selection
+        function selectTemplate(element, templateId) {
+            document.querySelectorAll('.template-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            // In a real app, this would change the template styling
+            console.log('Selected template:', templateId);
+        }
+        
+        // Color selection
+        function selectColor(element, color) {
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            // Update card header color
+            document.getElementById('cardHeader').style.backgroundColor = color;
+        }
+        
+        // Image upload preview
+        document.getElementById('avatarUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('avatarPreview').src = event.target.result;
+                    document.getElementById('avatarPreview').style.display = 'block';
+                    document.querySelector('.avatar-placeholder').style.display = 'none';
+                    
+                    // Update preview card avatar
+                    document.getElementById('cardAvatar').src = event.target.result;
+                    document.getElementById('cardAvatar').style.display = 'block';
+                    document.getElementById('cardAvatarPlaceholder').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Update preview card with form data
+        function updatePreview() {
+            // Basic info
+            document.getElementById('cardName').textContent = document.getElementById('fullName').value || 'John Doe';
+            document.getElementById('cardTitle').textContent = document.getElementById('jobTitle').value || 'Marketing Director';
+            document.getElementById('cardCompany').textContent = document.getElementById('companyName').value || 'Acme Inc.';
+            
+            // Contact info
+            document.getElementById('cardPhone').textContent = document.getElementById('phone').value || '+1 (555) 123-4567';
+            document.getElementById('cardEmail').textContent = document.getElementById('email').value || 'john@example.com';
+            
+            const website = document.getElementById('website').value;
+            if (website) {
+                // Extract domain from URL
+                let domain = website.replace(/(https?:\/\/)?(www\.)?/, '');
+                domain = domain.split('/')[0];
+                document.getElementById('cardWebsite').textContent = domain;
+            } else {
+                document.getElementById('cardWebsite').textContent = 'example.com';
+            }
+            
+            // Address (show first line only in preview)
+            const address = document.getElementById('address').value;
+            if (address) {
+                const firstLine = address.split('\n')[0];
+                document.getElementById('cardAddress').textContent = firstLine;
+            } else {
+                document.getElementById('cardAddress').textContent = '123 Business St, New York';
+            }
+            
+            // Show/hide QR code based on checkbox
+            const showQr = document.getElementById('qrCode').checked;
+            document.getElementById('qrCodeContainer').style.display = showQr ? 'flex' : 'none';
+        }
+        
+        // Show preview & download page
+        function previewCard() {
+            // Hide builder and show preview page
+            document.getElementById('builder').style.display = 'none';
+            document.getElementById('preview').style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Copy the card to the preview section
+            const originalCard = document.querySelector('.preview-card');
+            const previewCard = document.getElementById('finalCardPreview');
+            previewCard.innerHTML = originalCard.innerHTML;
+        }
+        
+        // Back to edit from preview
+        function backToEdit() {
+            document.getElementById('preview').style.display = 'none';
+            document.getElementById('builder').style.display = 'flex';
+        }
+        
+        // Template gallery filtering
+        function filterTemplates(category) {
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filter templates
+            const templates = document.querySelectorAll('.template-card');
+            templates.forEach(template => {
+                if (category === 'all' || template.dataset.category === category) {
+                    template.style.display = 'block';
+                } else {
+                    template.style.display = 'none';
+                }
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default color
+            document.getElementById('cardHeader').style.backgroundColor = '#2563eb';
+            
+            // Add event listeners to form fields to update preview in real-time
+            const formFields = [
+                'fullName', 'jobTitle', 'companyName', 
+                'phone', 'email', 'website', 'address',
+                'qrCode'
+            ];
+            
+            formFields.forEach(fieldId => {
+                document.getElementById(fieldId).addEventListener('input', updatePreview);
+                document.getElementById(fieldId).addEventListener('change', updatePreview);
+            });
+            
+            // Template card click handler
+            document.querySelectorAll('.template-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    // In a real app, this would navigate to the builder with the selected template
+                    window.location.href = '#builder';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
